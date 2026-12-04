@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Kanchan Jangle · Academic Portfolio</title>
+<meta name="description" content="Kanchan Jangle — Research Intern in radio-wave propagation for radar; space weather, heliophysics and AI/ML for space and Earth science.">
+<style>
+  :root{
+    --ink:#1f2933; --muted:#5f6b7a; --line:#e4e8ee; --accent:#1a5fb4; --accent-soft:#eaf1fb; --bg:#ffffff;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth; scroll-padding-top:70px}
+  body{margin:0; font-family:var(--sans); color:var(--ink); background:var(--bg); line-height:1.65; font-size:16px}
+  a{color:var(--accent); text-decoration:none} a:hover{text-decoration:underline}
+
+  /* top nav */
+  header.nav{position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid var(--line)}
+  header.nav .in{max-width:1180px; margin:0 auto; padding:0 24px; display:flex; align-items:center; gap:22px; height:58px; overflow-x:auto; white-space:nowrap}
+  header.nav .brand{font-weight:700; color:var(--ink); margin-right:auto}
+  header.nav a.l{color:var(--muted); font-size:15px} header.nav a.l:hover{color:var(--accent); text-decoration:none}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:36px 24px 60px; display:grid; grid-template-columns:260px 1fr; gap:48px}
+
+  /* sidebar */
+  aside{position:sticky; top:90px; align-self:start}
+  .photo{width:180px; height:180px; border-radius:50%; object-fit:cover; display:block; background:var(--accent-soft); border:1px solid var(--line)}
+  .initials{width:180px; height:180px; border-radius:50%; background:var(--accent-soft); color:var(--accent); display:none; align-items:center; justify-content:center; font:700 54px var(--serif)}
+  aside h2{margin:18px 0 4px; font-size:22px}
+  aside .bio{color:var(--muted); font-size:14.5px; margin:0 0 16px}
+  aside ul{list-style:none; padding:0; margin:0; font-size:14.5px}
+  aside li{display:flex; gap:10px; align-items:center; padding:5px 0; color:var(--muted)}
+  aside svg{width:16px; height:16px; flex:none; fill:var(--muted)}
+
+  /* main */
+  main h1{font-family:var(--serif); font-size:36px; margin:0 0 14px; line-height:1.2}
+  main h2{font-family:var(--serif); font-size:24px; margin:44px 0 14px; padding-bottom:6px; border-bottom:1px solid var(--line)}
+  .status{background:var(--accent-soft); border-left:4px solid var(--accent); padding:12px 16px; border-radius:4px; margin:18px 0}
+  ul.tight{padding-left:20px; margin:8px 0} ul.tight li{margin:4px 0}
+  .news li{margin:6px 0}
+  .entry{margin:0 0 22px}
+  .entry .t{font-weight:700}
+  .entry .m{color:var(--muted); font-style:italic; font-size:15px}
+  .entry ul{padding-left:20px; margin:6px 0 0}
+  .pub{margin:0 0 14px}
+  .tag{display:inline-block; font-size:12.5px; padding:1px 8px; border-radius:10px; background:var(--accent-soft); color:var(--accent); margin-left:6px; vertical-align:1px}
+  .skills{display:grid; grid-template-columns:170px 1fr; gap:6px 18px; font-size:15px}
+  .skills b{color:var(--ink)}
+  .sub{font-family:var(--sans); font-size:17px; font-weight:700; margin:22px 0 10px; color:var(--ink)}
+  .gallery{display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:10px 0 8px}
+  .gallery.three{grid-template-columns:repeat(3,calc((100% - 36px)/4)); justify-content:center}
+  .hobby{margin:0 0 34px} .hobby h3{font-family:var(--serif); font-size:20px; margin:0 0 6px} .hobby p{margin:0 0 6px}
+  .gallery figure{margin:0} .gallery img{width:100%; aspect-ratio:3/4; transition:transform .25s; object-fit:cover; border-radius:6px; border:1px solid var(--line)}
+  .gallery a{display:block; overflow:hidden; border-radius:6px} .gallery a:hover img{transform:scale(1.04)}
+  .pin{width:13px; height:13px; fill:var(--accent); vertical-align:-2px; margin-right:3px}
+  .gallery figcaption{font-size:13.5px; color:var(--muted); margin-top:5px; text-align:center}
+  .when{color:var(--muted); font-size:14.5px; white-space:nowrap}
+  ul.dated{list-style:none; padding:0; margin:8px 0} ul.dated li{display:grid; grid-template-columns:90px 1fr; gap:14px; margin:0 0 12px}
+  @media (max-width:860px){ ul.dated li{grid-template-columns:1fr; gap:0} }
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:4px 28px}
+  .card{border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin:0 0 16px}
+  .card h3{font-size:16px; margin:0 0 8px; color:var(--accent); font-family:var(--sans)}
+  .card ul.dated{margin:0} .card ul.dated li{margin-bottom:9px}
+  .lang span{display:inline-block; margin-right:18px}
+  @media (max-width:860px){ .grid2{grid-template-columns:1fr} .gallery,.gallery.three{grid-template-columns:repeat(2,1fr)} }
+  details{margin:6px 0 0} summary{cursor:pointer; color:var(--accent); font-size:14.5px}
+  details ul{margin-top:6px}
+  .lead{font-size:17px}
+  footer{border-top:1px solid var(--line); color:var(--muted); font-size:13.5px; text-align:center; padding:22px}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr; gap:24px; padding-top:24px}
+    aside{position:static; display:grid; grid-template-columns:120px 1fr; gap:0 18px; align-items:center}
+    .photo,.initials{width:120px; height:120px; font-size:38px}
+    aside h2{margin-top:0}
+    aside ul{grid-column:1 / -1; margin-top:10px}
+    main h1{font-size:30px}
+    .skills{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav"><div class="in">
+  <a class="brand" href="#">Academic Portfolio</a>
+  <a class="l" href="#about">About Me</a>
+  <a class="l" href="#experience">Education &amp; Experience</a>
+  <a class="l" href="#output">Publications &amp; Presentations</a>
+  <a class="l" href="#activities">Skills &amp; Activities</a>
+  <a class="l" href="#beyond">Beyond Research</a>
+</div></header>
+
+<div class="wrap">
+
+<aside>
+  <div>
+    <img class="photo" src="profile.jpg" alt="Kanchan Jangle" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+    <div class="initials">KJ</div>
+  </div>
+  <div>
+    <h2>Kanchan Jangle</h2>
+    <p class="bio">Research Intern at Kshipra AlloCon, Bengaluru. Physics graduate from IISER Berhampur, curious about space, the atmosphere and their impact on technology.</p>
+  </div>
+  <ul>
+    <li><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Bengaluru, Karnataka, India</li>
+    <li><svg viewBox="0 0 24 24"><path d="M3 21V7l9-4 9 4v14h-6v-6H9v6H3zm4-9h2v-2H7v2zm4 0h2v-2h-2v2zm4 0h2v-2h-2v2z"/></svg><a href="https://kshipra.ai/">Kshipra AlloCon Pvt. Ltd.</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2V5zm2 2v.5l8 5 8-5V7H4zm16 2.8-8 5-8-5V17h16V9.8z"/></svg><a href="mailto:kanchanrj1910@gmail.com">kanchanrj1910@gmail.com</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.1 5 18 5.3 18 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><a href="https://github.com/Kanchan0819">GitHub</a></li>
+    <li><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3V9.5zm6.5 0h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4V9.5z"/></svg><a href="https://www.linkedin.com/in/kanchan-jangle">LinkedIn</a></li>
+  </ul>
+</aside>
+
+<main>
+
+  <section id="about">
+    <h1>Hi, I'm Kanchan</h1>
+    <p class="lead">I'm a Research Intern at <a href="https://kshipra.ai/">Kshipra AlloCon</a>, a defence technology start-up in Bengaluru. My work there is about radar: I build models of how weather conditions change the way radio waves travel through the atmosphere, and I also work the other way round, estimating the state of the atmosphere from measurements.</p>
+    <p>Before this, I did a five-year BS-MS at <a href="https://www.iiserbpr.ac.in">IISER Berhampur</a>, with a major in Physical Sciences. During my degree, most of my research was on our own dynamic star, the Sun, and its eruptions. I studied coronal mass ejections (CMEs), which are huge clouds of magnetised gas that the Sun throws into space, and the solar wind, the stream of charged particles that flows from the Sun past the Earth all the time. I also ran computer simulations of "sloshing" oscillations, where hot gas (plasma) moves back and forth inside coronal loops. These are the bright arcs you see in pictures of the Sun, held up by magnetic fields in its outer atmosphere, the corona. I looked at how the density and speed of the plasma change as it sloshes. This work took me to the <a href="https://www.iiap.res.in">Indian Institute of Astrophysics (IIA)</a> in Bengaluru, the <a href="https://www.prl.res.in">Physical Research Laboratory (PRL)</a> in Ahmedabad and the <a href="https://www.aries.res.in">Aryabhatta Research Institute of Observational Sciences (ARIES)</a> in Nainital.</p>
+    <p>What I enjoy most is the connection between the Sun and our technology. When the Sun erupts, the upper atmosphere and the ionosphere (the electrically charged layer high above us) are disturbed, and this affects radio signals, radar, GPS and satellites. My research so far covers the Sun's side of that story, and my internship the radio side. I would like to bring the two together, using physics, real observations and AI/ML.</p>
+    <div class="status">I'm looking for a <b>PhD starting in 2027</b> in space weather, ionospheric physics, radar and satellite remote sensing, or AI/ML for space and Earth science. If you think my background fits your group, I would be glad to <a href="mailto:kanchanrj1910@gmail.com">hear from you</a>.</div>
+  </section>
+
+  <section id="experience">
+    <h2>Education &amp; Experience</h2>
+    <div class="sub">Education</div>
+    <div class="entry">
+      <div class="t">BS-MS dual degree (Bachelor of Science and Master of Science), Major in Physical Sciences</div>
+      <div><a href="https://www.iiserbpr.ac.in">Indian Institute of Science Education and Research (IISER) Berhampur</a>, Odisha</div>
+      <div class="m">Aug 2020 – May 2025 · degrees awarded Aug 2025</div>
+      <p>CPI 7.7/10. MS thesis done at PRL Ahmedabad (see below). INSPIRE scholar throughout the programme.</p>
+    </div>
+
+    <div class="sub">Research experience</div>
+
+    <div class="entry">
+      <div class="t">Research Intern</div>
+      <div><a href="https://kshipra.ai/">Kshipra AlloCon Pvt. Ltd.</a>, Bengaluru (defence technology start-up)</div>
+      <div class="m">Sept 2026 – Dec 2026</div>
+      <ul>
+        <li>Developing and validating forward models of how meteorological conditions affect radio-wave propagation for radar.</li>
+        <li>Developing inverse models to estimate atmospheric conditions from measurements.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="t">Spatial and Temporal Inhomogeneity in Coronal Mass Ejections (CMEs)</div>
+      <div><a href="https://www.iiap.res.in">Indian Institute of Astrophysics (IIA)</a>, Bengaluru · Guide: Prof. Wageesh Mishra</div>
+      <div class="m">Sept 2025 – Apr 2026 · Visiting Student</div>
+      <ul>
+        <li>Found that two spacecraft measuring the same solar eruption disagree more the farther apart they are, so a single spacecraft cannot represent the structure it flies through.</li>
+        <li>Established this by cross-comparing magnetic-field data from all four spacecraft at the Sun–Earth L1 point (Aditya-L1, Wind, ACE, DSCOVR) during the record May 2024 geomagnetic storm.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="t">Bulk Parameter Derivation from ASPEX-SWIS/Aditya-L1 and CME Observation via Wind Magnetometer Data (MS thesis)</div>
+      <div><a href="https://www.prl.res.in">Physical Research Laboratory (PRL)</a>, Ahmedabad · Guide: Prof. Aveek Sarkar</div>
+      <div class="m">June 2024 – May 2025 · <a href="https://tinyurl.com/MS-Thesis-Report">Thesis report</a></div>
+      <ul>
+        <li>Developed and refined a pipeline to extract bulk parameters such as speed, density and temperature for protons and alpha particles from the Level-1 data of the Solar Wind Ion Spectrometer (SWIS) onboard Aditya-L1, India's first solar mission.</li>
+        <li>Determined shock normals of Interplanetary Coronal Mass Ejection (ICME)-driven shocks via Minimum Variance Analysis using the Wind spacecraft magnetometer, and validated the results with the Helsinki Shock Database.</li>
+      </ul>
+    </div>
+
+    <div class="entry">
+      <div class="t">Simulation of Sloshing Oscillations in Coronal Loops</div>
+      <div><a href="https://www.aries.res.in">Aryabhatta Research Institute of Observational Sciences (ARIES)</a>, Nainital · Guides: Prof. Dipankar Banerjee, Dr. Krishna Prasad</div>
+      <div class="m">May 2023 – July 2023 · <a href="https://tinyurl.com/ARIES-Report">Project report</a></div>
+      <ul>
+        <li>Simulated sloshing oscillations in coronal loops using 3D MHD simulations with the MPI-AMRVAC code.</li>
+        <li>Generated slow magneto-acoustic waves using Gaussian-pulse perturbations and analysed velocity and density evolution across different oscillation periods.</li>
+        <li>Compared simulation results with observations from NASA's Solar Dynamics Observatory (SDO).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="output">
+    <h2>Publications &amp; Presentations</h2>
+    <div class="card">
+      <h3>Publication</h3>
+      <div class="pub" style="margin:0"><b>Jangle, K.</b>, Mishra, W., and Agarwal, A. "Inhomogeneity of the Substructures of the 10–11 May 2024 Complex Ejecta Measured by Every Spacecraft at the Sun–Earth L1 Point." <i>In preparation</i>, to be submitted to <i>Solar Physics</i>.</div>
+    </div>
+    <div class="card">
+      <h3>Presentations</h3>
+      <ul class="dated">
+        <li><span class="when">Jan 2026</span><span><b>Poster:</b> "Inhomogeneities in CMEs: Insights from the May 2024 Great Storm." <b>Jangle, K.</b>, Mishra, W., and Agarwal, A. ISRO–ESA Heliophysics Workshop on Aditya-L1, Solar Orbiter and Proba-3, Indian Institute of Space Science and Technology (IIST), Thiruvananthapuram.</span></li>
+        <!-- TALK: copy this line, remove the comment marks, and fill it in when you give a talk:
+        <li><span class="when">Mon Year</span><span><b>Talk:</b> "Title." Event, place.</span></li> -->
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Articles</h3>
+      <ul class="dated">
+        <li><span class="when">Jan 2024</span><span>"The Instrument that has Experienced the Solar Wind – ASPEX." <i>INDUS Newsletter</i> (Indian Network for Dynamical and Unified Solar Physicists). <a href="https://tinyurl.com/ASPEX-Article">Read</a></span></li>
+        <li><span class="when">Sept 2023</span><span>"Aditya-L1 Mission." <i>Matter Matters</i>, newsletter of the 137 Inverse Physics Club, IISER Berhampur. <a href="https://tinyurl.com/Aditya-L1-Article">Read</a></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="activities">
+    <h2>Skills &amp; Activities</h2>
+    <div class="card">
+      <h3>Technical Skills</h3>
+      <div class="skills">
+        <b>Programming</b><span>Python, 3+ years (NumPy, SciPy, Pandas, Matplotlib, Astropy, SunPy, cdflib, Streamlit); Git</span>
+        <b>Techniques</b><span>Forward and inverse modelling of radio-wave propagation; Minimum Variance Analysis; Maxwellian and Gaussian curve fitting (non-linear least squares); magnetic-cloud orientation; radial size estimation; statistical errors</span>
+        <b>Spacecraft data</b><span>Aditya-L1 (SWIS/ASPEX, MAG, SUIT), Solar Orbiter, ACE, Wind, STEREO-A, DSCOVR · CDF, FITS, NetCDF, time series</span>
+        <b>Simulation &amp; tools</b><span>MPI-AMRVAC (MHD simulation), VisIt, LaTeX, MS Office, Linux, Windows</span>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Workshops, Conferences &amp; Schools</h3>
+      <ul class="dated">
+        <li><span class="when">Sept 2026</span><span><b>SANGAM 2026</b>, IIT Madras Alumni Association Annual Conference, Bengaluru. Represented Kshipra AlloCon at its exhibition booth.</span></li>
+        <li><span class="when">Jan 2026</span><span><b>ISRO–ESA Heliophysics Workshop</b> on Aditya-L1, Solar Orbiter and Proba-3, IIST Thiruvananthapuram. Hands-on multi-spacecraft data analysis; poster.</span></li>
+        <li><span class="when">Jan 2026</span><span><b>Kodaikanal Winter School 2026 on Solar Physics</b>, Kodaikanal Solar Observatory.</span></li>
+        <li><span class="when">Mar 2024</span><span><b>Aditya-L1 SUIT Science and Data Analysis Workshop</b>, Tezpur University. Hands-on work with preliminary Solar Ultraviolet Imaging Telescope data.</span></li>
+        <li><span class="when">Sept 2023</span><span><b>5th Aditya-L1 Support Cell Workshop</b>, IIT Kanpur.</span></li>
+        <li><span class="when">Oct 2021</span><span><b>International Asteroid Search Campaign</b> (NASA, Pan-STARRS), IISER Berhampur.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Science Outreach</h3>
+      <ul class="dated">
+        <li><span class="when">Feb 2026</span><span><b>National Science Day</b>, IIA Bengaluru. Helped organise the event and demonstrated physics experiments to students and the public.</span></li>
+        <li><span class="when">Aug 2024</span><span><b>National Space Day</b>, PRL Ahmedabad. Helped organise the event and interacted with visitors.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Awards &amp; Scholarships</h3>
+      <ul class="dated">
+        <li><span class="when">2025–26</span><span><b>IIA Visiting Students Program Scholarship</b>, Indian Institute of Astrophysics.</span></li>
+        <li><span class="when">2020–25</span><span><b>INSPIRE Scholarship</b>, Department of Science and Technology, Government of India: national merit scholarship given to about 10,000 of the roughly 15 million students who completed Class 12 in India in 2020.</span></li>
+        <li><span class="when">2018</span><span><b>Manda-Kranti Paritoshik</b>, first position in school in the Class 10 examination.</span></li>
+      </ul>
+    </div>
+    <div class="card lang">
+      <h3>Languages</h3>
+      <span><b>Marathi</b> (native)</span><span><b>Hindi</b> (native)</span><span><b>English</b> (fluent)</span>
+    </div>
+  </section>
+
+  <section id="beyond">
+    <h2>Beyond Research</h2>
+
+    <div class="hobby">
+      <h3>Sports</h3>
+      <p>From school to college, I've always been out on the field or at the chessboard, and picked up a few medals along the way. These days you'll find me at the chessboard or in the pool.</p>
+      <div class="gallery">
+        <figure><a href="sports-chess.jpg" target="_blank"><img src="sports-chess.jpg" alt="Chess set" loading="lazy"></a><figcaption>Chess</figcaption></figure>
+        <figure><a href="sports-relay.jpg" target="_blank"><img src="sports-relay.jpg" alt="Relay race" loading="lazy"></a><figcaption>Relay</figcaption></figure>
+        <figure><a href="sports-football.jpg" target="_blank"><img src="sports-football.jpg" alt="Football on a turf at night" loading="lazy"></a><figcaption>Football</figcaption></figure>
+        <figure><a href="sports-swimming.jpg" target="_blank"><img src="sports-swimming.jpg" alt="Swimming goggles by the pool" loading="lazy"></a><figcaption>Swimming</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="hobby">
+      <h3>Stargazing</h3>
+      <p>Give me a dark sky and I'll lose track of time.</p>
+      <div class="gallery three">
+        <figure><a href="stargazing-milky-way.jpg" target="_blank"><img src="stargazing-milky-way.jpg" alt="The Milky Way" loading="lazy"></a></figure>
+        <figure><a href="stargazing-observatory.jpg" target="_blank"><img src="stargazing-observatory.jpg" alt="Silhouette beside an observatory dome under the stars" loading="lazy"></a></figure>
+        <figure><a href="stargazing-night-sky.jpg" target="_blank"><img src="stargazing-night-sky.jpg" alt="Stars above a hill town at night" loading="lazy"></a></figure>
+      </div>
+    </div>
+
+    <div class="hobby">
+      <h3>Photography</h3>
+      <p>I take photos so I can go back to a place long after I've left it.</p>
+      <div class="gallery">
+        <figure><a href="photography-angul.jpg" target="_blank"><img src="photography-angul.jpg" alt="Bare tree against the evening sky" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Angul, Odisha</figcaption></figure>
+        <figure><a href="photography-iiser-berhampur.jpg" target="_blank"><img src="photography-iiser-berhampur.jpg" alt="Sunset with a bird over the campus" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>IISER Berhampur</figcaption></figure>
+        <figure><a href="photography-kovalam.jpg" target="_blank"><img src="photography-kovalam.jpg" alt="Sunset over the sea" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Kovalam, Trivandrum</figcaption></figure>
+        <figure><a href="photography-raigad.jpg" target="_blank"><img src="photography-raigad.jpg" alt="Raigad fort in the monsoon clouds" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Raigad, Maharashtra</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="hobby">
+      <h3>Trekking</h3>
+      <p>Muddy shoes, misty peaks, and views that make every climb worth it.</p>
+      <div class="gallery three">
+        <figure><a href="trekking-valley.jpg" target="_blank"><img src="trekking-valley.jpg" alt="Forested valley under monsoon clouds" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Western Ghats</figcaption></figure>
+        <figure><a href="trekking-cave-trail.jpg" target="_blank"><img src="trekking-cave-trail.jpg" alt="Trekking past a rock overhang" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Nainital</figcaption></figure>
+        <figure><a href="trekking-waterfalls.jpg" target="_blank"><img src="trekking-waterfalls.jpg" alt="Waterfalls on a mountain face" loading="lazy"></a><figcaption><svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Raigad Fort</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer>© 2026 Kanchan Jangle · Last updated December 2026</footer>
+</body>
+</html>
